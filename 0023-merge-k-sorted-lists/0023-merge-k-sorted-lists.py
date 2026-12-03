@@ -30,14 +30,12 @@ class Solution:
         for i, head in enumerate(lists):
             if head:
                 heapq.heappush(pq, (head.val, i, head))
-        
+
         while(pq):
             _, i, node = heapq.heappop(pq)
-
             p.next = node
-            if node.next:
+            if node.next is not None:
                 heapq.heappush(pq, (node.next.val, i, node.next))
-
             p = p.next
 
         return dummy.next
